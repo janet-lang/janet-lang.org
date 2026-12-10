@@ -10,7 +10,10 @@ an underlying open hash table, so they are quite fast and cache friendly.
 
 Any Janet value except @code`nil` and @code`math/nan` can be a key or
 a value in a Janet table, and a single Janet table can have any
-mixture of types as keys and values.
+mixture of types as keys and values. Note that keys should be immutable values.
+Using a mutable data type as a key will not cause an error but will probably 
+not give the desired result as it will use the memory address, rather than the
+underlying value of the data.
 
 ## Creating tables
 
